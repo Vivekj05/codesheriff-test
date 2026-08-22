@@ -77,3 +77,9 @@ def read_log_file():
 
 if __name__ == "__main__":
     app.run(port=5000)
+
+
+def get_user(username):
+    conn = sqlite3.connect("users.db")
+    query = "SELECT * FROM users WHERE username = ?"
+    return conn.execute(query, (username,)).fetchall()
